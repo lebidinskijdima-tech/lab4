@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ЛР4 — JS Тест (Варіант 6)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-grid">
+      <div>
+        <div class="muted">Студент(ка)</div>
+        <div class="header-line"><span id="hdrName">—</span></div>
+      </div>
+      <div>
+        <div class="muted">Група</div>
+        <div class="header-line"><span id="hdrGroup">—</span></div>
+      </div>
+      <div class="topic">
+        <div class="muted">Тема варіанту</div>
+        <div class="header-line" id="hdrTopic">КЛАСИ ES6+: КОНСТРУКТОРИ, МЕТОДИ, НАСЛІДУВАННЯ</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+  
+    <section class="card" id="startSection">
+      <h1>Лабораторна робота №4 - інтерактивний тест 🧩</h1>
+      <p class="muted">
+        Варіант 6: класи ES6+ (constructor, methods, extends/super).
+      </p>
+
+      <form id="startForm" novalidate>
+        <div class="grid">
+          <label class="field">
+            <span>ПІБ / Імʼя та прізвище</span>
+            <input
+              id="studentName"
+              name="studentName"
+              type="text"
+              required
+              minlength="3"
+              placeholder="Напр.:  Оніщенко Іван"
+            />
+            <small class="error" data-err="studentName"></small>
+          </label>
+
+          <label class="field">
+            <span>Група</span>
+            <input
+              id="studentGroup"
+              name="studentGroup"
+              type="text"
+              required
+              pattern="^[A-Za-zА-Яа-яІіЇїЄєҐґ0-9\-]{2,15}$"
+              placeholder="Напр.: ІО-01"
+            />
+            <small class="error" data-err="studentGroup"></small>
+          </label>
+
+          <label class="field">
+            <span>Рівень складності</span>
+            <select id="level" name="level" required>
+              <option value="beginner">Початковий</option>
+              <option value="intermediate">Середній</option>
+              <option value="advanced">Складний</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Почати тест ▶</button>
+          <button class="btn" type="button" id="btnShowHistory">Показати історію результатів</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card hidden" id="quizSection">
+      <div class="quiz-top">
+        <div>
+          <div class="muted">Прогрес</div>
+          <div class="header-line"><span id="progressText">—</span></div>
+        </div>
+        <div>
+          <div class="muted">Бали</div>
+          <div class="header-line"><span id="scoreText">0</span></div>
+        </div>
+      </div>
+
+      <div class="progressbar" aria-hidden="true">
+        <div class="progressbar__fill" id="progressFill"></div>
+      </div>
+
+      <div id="questionHost" class="question-host"></div>
+
+      <div class="actions">
+        <button class="btn" id="btnPrev" type="button">← Назад</button>
+        <button class="btn primary" id="btnNext" type="button">Далі →</button>
+        <button class="btn danger" id="btnFinish" type="button">Завершити </button>
+      </div>
+
+      <p class="muted tiny">
+        Порада: для деяких завдань є “жива” перевірка (підказка під полем) 
+      </p>
+    </section>
+
+    <section class="card hidden" id="resultSection">
+      <h2>Результат </h2>
+      <div class="result-grid">
+        <div class="result-box">
+          <div class="muted">Загальні бали</div>
+          <div class="big" id="resScore">—</div>
+        </div>
+        <div class="result-box">
+          <div class="muted">Правильних</div>
+          <div class="big" id="resCorrect">—</div>
+        </div>
+        <div class="result-box">
+          <div class="muted">Рівень</div>
+          <div class="big" id="resLevel">—</div>
+        </div>
+      </div>
+
+      <h3>Помилки (якщо є)</h3>
+      <div id="mistakes"></div>
+
+      <div class="actions">
+        <button class="btn primary" id="btnRestart" type="button">Пройти ще раз 🔁</button>
+        <button class="btn" id="btnBackToStart" type="button">На старт ⟲</button>
+      </div>
+    </section>
+
+
+    <section class="card hidden" id="historySection">
+      <h2>Історія результатів 🗂</h2>
+      <div id="historyList"></div>
+      <div class="actions">
+        <button class="btn" id="btnCloseHistory" type="button">Закрити</button>
+        <button class="btn danger" id="btnClearHistory" type="button">Очистити історію</button>
+      </div>
+    </section>
+
+    
+  <script src="script.js"></script>
+</body>
+</html>
